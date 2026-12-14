@@ -1,0 +1,13 @@
+name: GhostTrack Online Demo
+on:
+  workflow_dispatch:
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Run GhostTrack (public IP demo)
+        run: |
+          printf '1\n8.8.8.8\n\n0\n' | python3 GhostTR.py 2>&1 || true
